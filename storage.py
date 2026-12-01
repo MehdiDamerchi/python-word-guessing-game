@@ -21,16 +21,16 @@ def save_data(data, file_path):
     with open(file_path, "w", encoding="utf-8") as file:
         json.dump(data, file, indent=4, ensure_ascii=False)
 
-def save_records(user_name, game_status, target, guessed_numbers, level, file_path, score):
+def save_records(user_name, game_status, secret_word, guessed_letters, level, file_path, score):
     data = load_data(file_path)
     if user_name not in data['words-players']:
         data['words-players'][user_name] = {'total_games': 0, 'wins': 0, 'losses': 0, 'total_score':0, 'history':[]}
     player = data['words-players'][user_name]
 
     game = {"game_id": len(player['history']) + 1,
-                        "secret_word": target,
-                        "attempts": len(guessed_numbers),
-                        "guessed_numbers": guessed_numbers,
+                        "secret_word": secret_word,
+                        "attempts": len(guessed_letters),
+                        "guessed_letters": list(guessed_letters),
                         "level": level,
                         "score": score,
                         "result": game_status}

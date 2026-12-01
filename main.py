@@ -3,7 +3,7 @@ from utils import clear_terminal
 from storage import save_records, get_player_data
 from ui import (get_username, show_menu, show_player_profile, select_option,
                 show_leaderboard, difficulty_menu, show_result, show_goodbye)
-from gameplay import guess
+from gameplay import guess, calculate_score
 
 from config import PLAYERS_FILE_PATH, DIFFICULTIES, HISTORY_SIZE, WORDS_FILE_PATH
 
@@ -21,10 +21,11 @@ def game(user_name, difficulties, file_path, history_size, word_file_path):
                 continue
             else:
                 level = list(difficulties.keys())[d_option-1]
-                game_status, guessed_numbers, target = guess(level, word_file_path)
-                show_result(game_status, guessed_numbers, target)
-                score = calculate_score(level, guessed_numbers, game_status, difficulties)
-                save_records(user_name, game_status, target, guessed_numbers, level, file_path, score)
+                game_status, secret_word, guessed_letters, max_tries, wrong_guesses = guess(level, word_file_path)
+                
+                show_result(game_status, secret_word, guessed_letters)
+                score = calculate_score(level, guessed_letters, game_status, max_tries, wrong_guesses)
+                save_records(user_name, game_status, secret_word, guessed_letters, level, file_path, score)
         
         elif choice == 2:
             show_leaderboard(file_path)

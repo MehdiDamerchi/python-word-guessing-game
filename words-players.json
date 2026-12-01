@@ -1,0 +1,92 @@
+{
+    "words-players": {
+        "mehdi": {
+            "total_games": 2,
+            "wins": 2,
+            "losses": 0,
+            "total_score": 324,
+            "history": [
+                {
+                    "game_id": 1,
+                    "secret_word": "BACKPACK",
+                    "attempts": 4,
+                    "guessed_letters": [
+                        "A",
+                        "B",
+                        "C",
+                        "P"
+                    ],
+                    "level": "Medium",
+                    "score": 180,
+                    "result": "win"
+                },
+                {
+                    "game_id": 2,
+                    "secret_word": "PANCAKE",
+                    "attempts": 4,
+                    "guessed_letters": [
+                        "S",
+                        "C",
+                        "E",
+                        "A"
+                    ],
+                    "level": "Medium",
+                    "score": 144,
+                    "result": "win"
+                }
+            ]
+        },
+        "ali": {
+            "total_games": 3,
+            "wins": 1,
+            "losses": 2,
+            "total_score": 175,
+            "history": [
+                {
+                    "game_id": 1,
+                    "secret_word": "PLAYGROUND",
+                    "attempts": 8,
+                    "guessed_letters": [
+                        "B",
+                        "D",
+                        "L",
+                        "A",
+                        "P",
+                        "M",
+                        "N",
+                        "R"
+                    ],
+                    "level": "Hard",
+                    "score": 225,
+                    "result": "win"
+                },
+                {
+                    "game_id": 2,
+                    "secret_word": "RESTAURANT",
+                    "attempts": 7,
+                    "guessed_letters": [
+                        "W",
+                        "Y",
+                        "T",
+                        "S",
+                        "Q",
+                        "E",
+                        "R"
+                    ],
+                    "level": "Medium",
+                    "score": -20,
+                    "result": "lose"
+                },
+                {
+                    "game_id": 3,
+                    "secret_word": "PANCAKE",
+                    "attempts": 0,
+                    "guessed_letters": [],
+                    "level": "Medium",
+                    "score": -30,
+                    "result": "quit"
+                }
+            ]
+        }
+    }
+}

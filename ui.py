@@ -112,7 +112,7 @@ def show_player_profile(user_name, player_data, history_size):
         print(f"Last {len(player_last_games)} plays:")
         print(f"\t{'ID':<8}{'Target':<12}{'Attempts':<12}{'Level':<12}{'Result':<12}{'Score'}")
         for i,val in enumerate(player_last_games):
-            print(f"\t{(i + 1):<8}"f"{val['secret_number']:<12}"f"{val['attempts']:<12}"f"{val['level']:<12}"f"{val['result']:<12}"f"{val['score']}")
+            print(f"\t{(i + 1):<8}"f"{val['secret_word']:<12}"f"{val['attempts']:<12}"f"{val['level']:<12}"f"{val['result']:<12}"f"{val['score']}")
     else:
         print("\tNothing in here!!")
     wait_for_key()
@@ -122,7 +122,7 @@ def show_leaderboard(file_path):
     clear_terminal()
     print(f"==== Leaderboard ====")
     data = load_data(file_path)
-    players = data['players']
+    players = data['words-players']
     sorted_players = sorted(players.items(),key=lambda player: player[1]["total_score"],reverse=True)
     print(f"{'Rank':<8}{'Player':<12}{'Games':<12}{'Wins':<12}{'Win Rate':<12}{'Total score'}")
     for i,val in enumerate(sorted_players):
@@ -132,19 +132,25 @@ def show_leaderboard(file_path):
 
     wait_for_key()
 
+def show_guess_board(manipulated_word, guessed_letters, limit, hidden_indices):
+    if len(guessed_letters) > 0:
+        print("Your guesses:", ", ".join(map(str, guessed_letters)))
+    print(f"Current word: {manipulated_word}")
+    print(f"Guess the next one; only {limit - len(guessed_letters)} opportunity left.")
+    print(f"only {len(hidden_indices)} letters left.")
+    print()
 
 
-
-def show_result(status, guessed_numbers, target):
+def show_result(status, secret_word, guessed_letters):
     clear_terminal()
     if status == WIN:
-        print(f'Well done, {target} is correct. You made it after {len(guessed_numbers)} gusses.')
-        print("Guessed numbers:", ", ".join(map(str, guessed_numbers)))
+        print(f'Well done, {secret_word} is correct. You made it after {len(guessed_letters)} gusses.')
+        print("Guessed numbers:", ", ".join(map(str, guessed_letters)))
     elif status == LOSE:
         print("Oops.. Your chances have run out.")
-        print(f"The correct number was {target}.")
+        print(f"The correct number was {secret_word}.")
     elif status == QUIT:
         print("You quit..")
-        print(f"The correct number was {target}.")
+        print(f"The correct number was {secret_word}.")
 
     wait_for_key()

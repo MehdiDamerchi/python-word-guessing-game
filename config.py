@@ -8,6 +8,7 @@ WORDS_FILE_PATH = "words.json"
 WIN, LOSE, QUIT = "win", "lose", "quit"
 LOW, HIGH = "low", "high"
 
+LIMITPLUS = +2
 HISTORY_SIZE = 5
 QUIT_INPUT = -1
 LOSE_SCORE = -20
