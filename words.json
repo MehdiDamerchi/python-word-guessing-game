@@ -1,0 +1,359 @@
+{
+  "words": {
+    "Easy": [
+      {
+        "word": "APPLE",
+        "category": "FOOD",
+        "hint": "A round fruit that can be red or green."
+      },
+      {
+        "word": "BREAD",
+        "category": "FOOD",
+        "hint": "People often eat it with cheese."
+      },
+      {
+        "word": "PIZZA",
+        "category": "FOOD",
+        "hint": "A popular Italian food with cheese and toppings."
+      },
+
+      {
+        "word": "TIGER",
+        "category": "ANIMALS",
+        "hint": "A large wild cat with black stripes."
+      },
+      {
+        "word": "RABBIT",
+        "category": "ANIMALS",
+        "hint": "A small animal with long ears."
+      },
+      {
+        "word": "MONKEY",
+        "category": "ANIMALS",
+        "hint": "An animal that can climb trees."
+      },
+
+      {
+        "word": "CLOUD",
+        "category": "NATURE",
+        "hint": "A white or gray shape in the sky."
+      },
+      {
+        "word": "RAIN",
+        "category": "NATURE",
+        "hint": "Water that falls from the sky."
+      },
+      {
+        "word": "RIVER",
+        "category": "NATURE",
+        "hint": "A long stream of flowing water."
+      },
+
+      {
+        "word": "CHAIR",
+        "category": "OBJECTS",
+        "hint": "Something you sit on."
+      },
+      {
+        "word": "WINDOW",
+        "category": "OBJECTS",
+        "hint": "You can look outside through it."
+      },
+      {
+        "word": "MIRROR",
+        "category": "OBJECTS",
+        "hint": "You use it to see your face."
+      },
+
+      {
+        "word": "HOUSE",
+        "category": "PLACES",
+        "hint": "A place where people live."
+      },
+      {
+        "word": "SCHOOL",
+        "category": "PLACES",
+        "hint": "Children go here to learn."
+      },
+      {
+        "word": "GARDEN",
+        "category": "PLACES",
+        "hint": "A place where flowers and plants grow."
+      },
+
+      { "word": "MOTHER", "category": "FAMILY", "hint": "A female parent." },
+      {
+        "word": "BROTHER",
+        "category": "FAMILY",
+        "hint": "A boy or man who has the same parents as you."
+      },
+      {
+        "word": "SISTER",
+        "category": "FAMILY",
+        "hint": "A girl or woman who has the same parents as you."
+      },
+
+      {
+        "word": "TRAIN",
+        "category": "TRANSPORT",
+        "hint": "A vehicle that travels on railway tracks."
+      },
+      {
+        "word": "BICYCLE",
+        "category": "TRANSPORT",
+        "hint": "A vehicle with two wheels that you pedal."
+      },
+
+      {
+        "word": "DOCTOR",
+        "category": "PROFESSIONS",
+        "hint": "A person who helps sick people."
+      },
+      {
+        "word": "TEACHER",
+        "category": "PROFESSIONS",
+        "hint": "A person who teaches students."
+      }
+    ],
+
+    "Medium": [
+      {
+        "word": "PUMPKIN",
+        "category": "FOOD",
+        "hint": "A large orange vegetable often used in autumn."
+      },
+      {
+        "word": "SANDWICH",
+        "category": "FOOD",
+        "hint": "Food made with bread and different fillings."
+      },
+      {
+        "word": "PANCAKE",
+        "category": "FOOD",
+        "hint": "A flat, round breakfast food."
+      },
+
+      {
+        "word": "DOLPHIN",
+        "category": "ANIMALS",
+        "hint": "A smart sea animal that can jump out of water."
+      },
+      {
+        "word": "GIRAFFE",
+        "category": "ANIMALS",
+        "hint": "A tall animal with a very long neck."
+      },
+      {
+        "word": "PENGUIN",
+        "category": "ANIMALS",
+        "hint": "A black and white bird that cannot fly."
+      },
+
+      {
+        "word": "RAINBOW",
+        "category": "NATURE",
+        "hint": "A colorful arc that appears after rain."
+      },
+      {
+        "word": "SUNSHINE",
+        "category": "NATURE",
+        "hint": "Light and warmth that come from the sun."
+      },
+      {
+        "word": "WATERFALL",
+        "category": "NATURE",
+        "hint": "Water that falls from a high place."
+      },
+
+      {
+        "word": "BLANKET",
+        "category": "OBJECTS",
+        "hint": "Something warm you use on a bed."
+      },
+      {
+        "word": "NECKLACE",
+        "category": "ACCESSORIES",
+        "hint": "Something people wear around their neck."
+      },
+      {
+        "word": "BACKPACK",
+        "category": "OBJECTS",
+        "hint": "A bag you carry on your back."
+      },
+
+      {
+        "word": "LIBRARY",
+        "category": "PLACES",
+        "hint": "A place where you can borrow books."
+      },
+      {
+        "word": "AIRPORT",
+        "category": "PLACES",
+        "hint": "A place where airplanes take off and land."
+      },
+      {
+        "word": "RESTAURANT",
+        "category": "PLACES",
+        "hint": "A place where people go to eat meals."
+      },
+
+      {
+        "word": "JOURNEY",
+        "category": "TRAVEL",
+        "hint": "Traveling from one place to another."
+      },
+      {
+        "word": "HOLIDAY",
+        "category": "TIME",
+        "hint": "A special day when people do not work or study."
+      },
+      {
+        "word": "TOMORROW",
+        "category": "TIME",
+        "hint": "The day after today."
+      },
+
+      {
+        "word": "HELICOPTER",
+        "category": "TRANSPORT",
+        "hint": "An aircraft that flies using large spinning blades."
+      },
+      {
+        "word": "MOTORCYCLE",
+        "category": "TRANSPORT",
+        "hint": "A two-wheeled vehicle with an engine."
+      },
+
+      {
+        "word": "ENGINEER",
+        "category": "PROFESSIONS",
+        "hint": "A person who designs or builds things."
+      },
+      {
+        "word": "DENTIST",
+        "category": "PROFESSIONS",
+        "hint": "A person who takes care of your teeth."
+      }
+    ],
+
+    "Hard": [
+      {
+        "word": "STRAWBERRY",
+        "category": "FOOD",
+        "hint": "A red fruit with tiny seeds on its skin."
+      },
+      {
+        "word": "CHOCOLATE",
+        "category": "FOOD",
+        "hint": "A sweet food made from cocoa."
+      },
+      {
+        "word": "WATERMELON",
+        "category": "FOOD",
+        "hint": "A large green fruit with red flesh inside."
+      },
+
+      {
+        "word": "BUTTERFLY",
+        "category": "ANIMALS",
+        "hint": "An insect with colorful wings."
+      },
+      {
+        "word": "CROCODILE",
+        "category": "ANIMALS",
+        "hint": "A large reptile that lives near water."
+      },
+      {
+        "word": "KANGAROO",
+        "category": "ANIMALS",
+        "hint": "An Australian animal that carries its baby in a pouch."
+      },
+
+      {
+        "word": "THUNDER",
+        "category": "NATURE",
+        "hint": "A loud sound during a storm."
+      },
+      {
+        "word": "LIGHTNING",
+        "category": "NATURE",
+        "hint": "A bright flash in the sky during a storm."
+      },
+      {
+        "word": "MOUNTAIN",
+        "category": "NATURE",
+        "hint": "A very high natural area of land."
+      },
+
+      {
+        "word": "TOOTHBRUSH",
+        "category": "OBJECTS",
+        "hint": "Something you use to clean your teeth."
+      },
+      {
+        "word": "REFRIGERATOR",
+        "category": "OBJECTS",
+        "hint": "A large machine that keeps food cold."
+      },
+      {
+        "word": "UMBRELLA",
+        "category": "OBJECTS",
+        "hint": "Something you hold over your head when it rains."
+      },
+
+      {
+        "word": "BEDROOM",
+        "category": "PLACES",
+        "hint": "A room where people sleep."
+      },
+      {
+        "word": "PLAYGROUND",
+        "category": "PLACES",
+        "hint": "An outdoor place where children play."
+      },
+      {
+        "word": "SUPERMARKET",
+        "category": "PLACES",
+        "hint": "A large store where people buy food and other things."
+      },
+
+      {
+        "word": "BEAUTIFUL",
+        "category": "DESCRIPTION",
+        "hint": "Something that looks very nice or attractive."
+      },
+      {
+        "word": "DIFFERENT",
+        "category": "DESCRIPTION",
+        "hint": "Not the same as something else."
+      },
+      {
+        "word": "IMPORTANT",
+        "category": "DESCRIPTION",
+        "hint": "Something that matters a lot."
+      },
+
+      {
+        "word": "ADVENTURE",
+        "category": "ACTIVITIES",
+        "hint": "An exciting experience, often involving something new."
+      },
+      {
+        "word": "CELEBRATION",
+        "category": "ACTIVITIES",
+        "hint": "A special event where people enjoy and have fun."
+      },
+
+      {
+        "word": "PHOTOGRAPHER",
+        "category": "PROFESSIONS",
+        "hint": "A person whose job is taking pictures."
+      },
+      {
+        "word": "HAIRDRESSER",
+        "category": "PROFESSIONS",
+        "hint": "A person whose job is cutting and styling hair."
+      }
+    ]
+  }
+}
