@@ -138,6 +138,8 @@ def show_guess_board(manipulated_word, guessed_letters, limit, hidden_indices):
     print(f"Current word: {manipulated_word}")
     print(f"Guess the next one; only {limit - len(guessed_letters)} opportunity left.")
     print(f"only {len(hidden_indices)} letters left.")
+    
+    print(f"Hidden positions remaining: {len(hidden_indices)}")
     print()
 
 

@@ -6,8 +6,12 @@ import random
 
 def choose_new_word(level, words_file_path):
     words_data = load_words(words_file_path)
-    words_data = words_data['words'][level]
-    return random.choice(words_data)
+    available_words = words_data['words'].get(level, [])
+
+    if not available_words:
+        raise ValueError(f"No words available for level: {level}")
+
+    return random.choice(available_words)
     
 def calculate_hidden_count(level, secret_word):
     level_game = DIFFICULTIES.get(level)
