@@ -8,6 +8,9 @@ venv/
 .venv/
 env/
 
+# Player data
+players.json
+
 # IDE
 .idea/
 .vscode/
