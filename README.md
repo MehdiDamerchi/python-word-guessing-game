@@ -1,158 +1,123 @@
-# 🎮 Complete the Word — Python Word Guessing Game
+# 🎮 Complete the Word – Python Terminal Game
 
-A feature-rich, terminal-based word guessing game built with Python. Challenge yourself across three difficulty levels, uncover hidden letters, earn points, track your progress, and compete for the highest position on the leaderboard!
+A terminal-based word guessing game built with Python. The goal is simple: complete a hidden word by guessing its missing letters before running out of attempts.
 
----
+The project goes beyond a basic guessing game by introducing multiple difficulty levels, a weighted random letter selection algorithm, a scoring system, player profiles, game history, and a leaderboard.
 
-## ✨ Overview
+## ✨ Features
 
-**Complete the Word** is a Python-based word guessing game where players must discover hidden letters in a randomly selected word.
+- **Three Difficulty Levels:** Easy, Medium, and Hard.
+- **Random Word Selection:** A random word is selected from the chosen difficulty.
+- **Dynamic Word Hiding:** A percentage of the word's letters is hidden based on the difficulty.
+- **Word Categories:** The category of the selected word is displayed during gameplay.
+- **Hint System:** Players can reveal a descriptive sentence about the word by spending points.
+- **Scoring System:** Scores are calculated based on game results, wrong guesses, and hint usage.
+- **Player Profiles:** Each player has individual statistics and game history.
+- **Leaderboard:** Players are ranked by their total scores.
+- **Persistent Storage:** Player information and game records are stored in JSON files.
 
-Instead of revealing the entire word, the game hides a number of randomly selected character positions. Players must guess the missing letters before running out of attempts.
+## 🎯 How to Play
 
-The project goes beyond a basic guessing game by including a player management system, scoring mechanism, persistent game history, profiles, and a leaderboard.
+1. Enter your username.
+2. Select **Start Completing the Words** from the main menu.
+3. Choose a difficulty level.
+4. A random word will be selected, and some of its letters will be hidden.
+5. Guess the missing letters one at a time.
+6. Use the displayed category as an initial clue.
+7. If you need more help, enter `1` to reveal the sentence hint.
+8. Complete the word before running out of attempts.
 
-## 🚀 Features
+### Game Controls
 
-### 🎯 Core Gameplay
+| Input | Action                          |
+| ----- | ------------------------------- |
+| `A-Z` | Guess a letter                  |
+| `1`   | Reveal the hint (once per game) |
+| `-1`  | Quit the current game           |
 
-- Three difficulty levels: Easy, Medium, and Hard.
-- Random word selection from a JSON-based word database.
-- Dynamic letter hiding based on word length and difficulty.
-- Weighted random selection algorithm for hiding character positions.
-- Multiple occurrences of a guessed letter are revealed simultaneously.
-- Input validation and duplicate guess prevention.
-- Limited attempts with additional opportunities.
-- Ability to quit an ongoing game.
+## 🧩 Difficulty Levels
 
-### 🏆 Scoring System
+Each difficulty level has a different hidden-letter percentage and base score.
 
-- Different base scores for each difficulty level.
-- Performance-based scoring according to incorrect guesses.
-- Negative scores for losing or quitting a game.
-- Persistent total score tracking.
+| Level  | Hidden Letters | Base Score |
+| ------ | -------------: | ---------: |
+| Easy   |            40% |        100 |
+| Medium |            50% |        180 |
+| Hard   |            60% |        300 |
 
-### 👤 Player Management
+The number of hidden letters is calculated based on the word length and the selected difficulty.
 
-- Create and switch between player profiles.
-- Track total games, wins, losses, and accumulated scores.
-- Calculate player win rates.
-- View recent game history.
+## 🎲 Random Letter Selection
 
-### 🥇 Leaderboard
+The game uses a weighted random selection algorithm to decide which letters should be hidden.
 
-- Global player ranking based on total accumulated scores.
-- Display player statistics.
-- Compare performance across different players.
+Instead of selecting every character with the same probability:
 
-### 💾 Data Persistence
+- The first and last letters have a lower selection weight.
+- Once a letter is selected, its neighboring positions receive a lower selection weight.
+- A selected position cannot be selected again.
 
-- JSON-based player data storage.
-- Persistent game history.
-- Separate word database and player records.
-- No external database required.
+This makes the hidden-letter patterns less predictable while keeping the word reasonably guessable.
 
----
+## 💡 Hint System
 
-## 🎮 Gameplay Preview
+Each word contains three pieces of information:
 
-Example of a word with hidden letters:
+- **Word:** The original word.
+- **Category:** A general category displayed during gameplay.
+- **Hint:** A descriptive sentence that provides additional information about the word.
 
-```text
-Original Word:  STRAWBERRY
-Hidden Word:    S##AWB##R#
+Players can reveal the sentence hint by entering `1` during the game.
 
-Your guesses: A, E, R
-Current word:  S##AWB##R#
+The hint can only be used once per game and costs **60 points**.
 
-Guess the next letter!
+The category is displayed for free, while the full sentence hint requires a score deduction.
+
+## 🏆 Scoring System
+
+The scoring system considers the selected difficulty, the game result, the number of wrong guesses, and hint usage.
+
+### Winning Score
+
+The winning score is calculated using the following formula:
+
+```python
+efficiency = 1 - (wrong_guesses / max_tries)
+
+score = round(base_score * efficiency)
+
+if used_hint:
+    score -= HINT_COST
 ```
 
-The player must discover the remaining hidden letters before using all available attempts.
+### Other Game Results
 
-**Controls:**
+| Result     |                 Score |
+| ---------- | --------------------: |
+| Win        |  Based on performance |
+| Lose       |                   -20 |
+| Quit       |                   -30 |
+| Hint Usage | -60 additional points |
 
-| Input | Action                 |
-| ----- | ---------------------- |
-| A–Z   | Guess a letter         |
-| -1    | Quit the current game  |
-| 1–5   | Navigate the main menu |
+Using a hint reduces the final score regardless of the game result.
 
----
+## 👤 Player Profiles
 
-## ⚙️ Difficulty Levels
+Each player has an individual profile containing:
 
-Each difficulty level has its own hiding factor and base score.
+- Total games played
+- Number of wins and losses
+- Win rate
+- Total score
+- Recent game history
 
-| Difficulty | Hidden Letter Factor | Base Score |
-| ---------- | -------------------: | ---------: |
-| 🟢 Easy    |                  40% |        100 |
-| 🟡 Medium  |                  50% |        180 |
-| 🔴 Hard    |                  60% |        300 |
+The game history stores information such as the target word, number of attempts, guessed letters, difficulty, result, score, and whether a hint was used.
 
-The number of hidden character positions is calculated dynamically according to the selected difficulty and word length.
+## 🥇 Leaderboard
 
-### Hidden Letter Calculation
+The leaderboard displays all registered players and ranks them by their total accumulated score in descending order.
 
-The project uses the following formula:
-
-\[
-H = \min(L-1,\max(1,\lfloor L \times F\rfloor))
-\]
-
-Where:
-
-- `H`: Number of hidden positions.
-- `L`: Word length.
-- `F`: Difficulty hiding factor.
-
-This ensures that at least one character remains visible and at least one character is hidden.
-
----
-
-## 🧠 Algorithms & Game Logic
-
-### 1. Weighted Random Selection
-
-The game uses Python's `random.choices()` with custom weights to select hidden character positions.
-
-- Each position initially receives a weight.
-- First and last character positions receive lower weights.
-- Once a position is selected, its weight becomes zero.
-- Neighboring positions receive reduced weights to discourage hiding adjacent characters.
-
-This creates a more distributed and less predictable hiding pattern.
-
-### 2. Guess Validation
-
-Every guess is validated before being accepted.
-
-The game checks:
-
-- Whether the input is a single English letter.
-- Whether the input is empty or invalid.
-- Whether the letter has already been guessed.
-
-When a correct letter is entered, all its hidden occurrences are revealed simultaneously.
-
-### 3. Scoring Algorithm
-
-The final score for a successful game depends on the difficulty's base score and the number of incorrect guesses.
-
-\[
-Score = BaseScore \times
-\left(1-\frac{WrongGuesses}{MaxTries}\right)
-\]
-
-The result is rounded to the nearest integer.
-
-| Game Result |                            Score |
-| ----------- | -------------------------------: |
-| Win         | Performance-based positive score |
-| Lose        |                              -20 |
-| Quit        |                              -30 |
-
----
+It also displays each player's total games, wins, and win rate.
 
 ## 📁 Project Structure
 
@@ -163,181 +128,95 @@ python-word-guessing-game/
 ├── gameplay.py
 ├── storage.py
 ├── ui.py
-├── utils.py
 ├── config.py
+├── utils.py
 │
 ├── words.json
-├── words-players.json
-│
+├── .gitignore
 └── README.md
 ```
 
 ### File Responsibilities
 
-| File                 | Description                                                                                         |
-| -------------------- | --------------------------------------------------------------------------------------------------- |
-| `main.py`            | Main application flow, menu navigation, and coordination between modules.                           |
-| `gameplay.py`        | Core game logic, word selection, hidden letter generation, guess validation, and score calculation. |
-| `storage.py`         | Loading and saving player information, game records, and word database data.                        |
-| `ui.py`              | Terminal interface, menus, input validation, game board, player profile, and leaderboard display.   |
-| `utils.py`           | Utility functions such as terminal clearing and win-rate calculation.                               |
-| `config.py`          | Centralized game settings, difficulty configurations, status constants, and score values.           |
-| `words.json`         | Word database containing words, categories, and hints for each difficulty.                          |
-| `words-players.json` | Persistent player statistics and game history.                                                      |
+| File          | Responsibility                                              |
+| ------------- | ----------------------------------------------------------- |
+| `main.py`     | Main application flow and menu navigation                   |
+| `gameplay.py` | Word selection, hiding letters, guessing logic, and scoring |
+| `ui.py`       | Terminal interface, menus, inputs, and game display         |
+| `storage.py`  | Loading and saving words and player records                 |
+| `config.py`   | Game settings, difficulty values, and scoring constants     |
+| `utils.py`    | Utility functions                                           |
+| `words.json`  | Word database containing words, categories, and hints       |
 
----
+## 🗂️ Word Database
 
-## 🔧 Main Functions
+The words are stored in `words.json` and organized by difficulty level.
 
-### `gameplay.py`
+Each word contains three fields:
 
-| Function                   | Responsibility                                                |
-| -------------------------- | ------------------------------------------------------------- |
-| `choose_new_word()`        | Selects a random word from the selected difficulty.           |
-| `calculate_hidden_count()` | Calculates how many character positions should be hidden.     |
-| `random_selection()`       | Selects hidden character positions using weighted randomness. |
-| `create_secret_word()`     | Creates the initial hidden version of a selected word.        |
-| `guess()`                  | Manages the main guessing loop and game state.                |
-| `check_the_guess()`        | Checks whether a guessed letter exists in the target word.    |
-| `calculate_score()`        | Calculates the final score based on game performance.         |
+```json
+{
+  "word": "MOUNTAIN",
+  "category": "NATURE",
+  "hint": "A very high natural area of land."
+}
+```
 
-### `storage.py`
+This structure makes it easy to add new words or modify existing ones without changing the game logic.
 
-| Function            | Responsibility                                               |
-| ------------------- | ------------------------------------------------------------ |
-| `load_data()`       | Loads saved player information.                              |
-| `load_words()`      | Loads the word database.                                     |
-| `save_data()`       | Writes data to JSON files.                                   |
-| `save_records()`    | Updates player statistics and stores completed game records. |
-| `get_player_data()` | Retrieves a specific player's information.                   |
+## 💾 Data Storage
 
-### `ui.py`
+Player information and game history are stored locally using JSON.
 
-| Function                | Responsibility                                          |
-| ----------------------- | ------------------------------------------------------- |
-| `get_username()`        | Gets the player's name.                                 |
-| `show_menu()`           | Displays the main menu.                                 |
-| `select_option()`       | Validates menu selections.                              |
-| `difficulty_menu()`     | Displays available difficulty levels.                   |
-| `user_input()`          | Validates letter guesses and handles quitting.          |
-| `show_secret_word()`    | Generates the visual representation of hidden letters.  |
-| `show_guess_board()`    | Displays the current game board and remaining attempts. |
-| `show_result()`         | Displays the final game result.                         |
-| `show_player_profile()` | Displays player statistics and recent history.          |
-| `show_leaderboard()`    | Displays ranked player statistics.                      |
-| `wait_for_key()`        | Waits for a key press before returning to the menu.     |
-| `show_goodbye()`        | Displays the exit message.                              |
+The game uses a separate player data file named:
 
-### `utils.py`
+```text
+words-players.json
+```
 
-| Function           | Responsibility                                      |
-| ------------------ | --------------------------------------------------- |
-| `clear_terminal()` | Clears the terminal screen.                         |
-| `win_rate()`       | Calculates and formats the player's win percentage. |
+This file is excluded from Git tracking to avoid publishing local player records.
 
----
+## ⚙️ Installation & Running
 
-## 🛠️ Technologies Used
+**Requirements:**
 
-- **Python 3**
-- **JSON** — Persistent data storage.
-- **Random Module** — Random word selection and weighted character selection.
-- **OS Module** — Terminal screen management.
-- **MSVCRT Module** — Keyboard interaction on Windows.
-- **SYS Module** — Application exit handling.
+- Python 3
+- Windows operating system
 
 No external Python packages are required.
 
----
-
-## 💻 Installation & Execution
-
-### 1. Clone the Repository
+1. Clone the repository:
 
 ```bash
 git clone https://github.com/MehdiDamerchi/python-word-guessing-game.git
 ```
 
-### 2. Navigate to the Project Directory
+2. Navigate to the project directory:
 
 ```bash
 cd python-word-guessing-game
 ```
 
-### 3. Run the Game
+3. Run the game:
 
 ```bash
 python main.py
 ```
 
-**Note:** The current terminal interface uses the Windows-specific `msvcrt` module. Run the project on Windows.
+## 🛠️ Technologies
 
----
-
-## 📊 Data Storage
-
-The project uses two JSON files.
-
-### `words.json`
-
-Stores the available words, their categories, and hints, organized by difficulty.
-
-Example:
-
-```json
-{
-  "words": {
-    "Easy": [
-      {
-        "word": "APPLE",
-        "category": "FOOD",
-        "hint": "A round fruit that can be red or green."
-      }
-    ]
-  }
-}
-```
-
-The complete database contains 66 words across three difficulty levels.
-
-### `words-players.json`
-
-Stores player statistics and individual game records, including:
-
-- Total games.
-- Wins and losses.
-- Total accumulated score.
-- Game history.
-- Guessed letters.
-- Difficulty level.
-- Game result and score.
-
----
-
-## 🎯 Project Goals
-
-This project was developed as a practical Python programming exercise to explore and implement:
-
-- Modular programming and separation of responsibilities.
-- Algorithm design and weighted random selection.
-- Sets and lists for managing game state.
-- JSON serialization and persistent data storage.
-- Input validation and error handling.
-- Function-based software architecture.
-- Data management and player statistics.
-
----
+- Python
+- JSON
+- Random module
+- Modular programming
+- Terminal-based UI
 
 ## 👨‍💻 Author
 
 **Mehdi Damerchi**
 
-Python Programmer | Computer Science Student
-
-GitHub: [@MehdiDamerchi](https://github.com/MehdiDamerchi)
+GitHub: [MehdiDamerchi](https://github.com/MehdiDamerchi)
 
 ---
 
-⭐ If you find this project interesting, consider giving it a star!
-
-**Built with Python and curiosity.** 🐍
+A Python practice project focused on problem-solving, game logic, modular programming, and data management.
