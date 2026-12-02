@@ -3,7 +3,7 @@ import sys
 
 from utils import clear_terminal, win_rate
 from storage import load_data
-from config import QUIT, QUIT_INPUT, WIN, LOSE
+from config import QUIT, QUIT_INPUT, WIN, LOSE, HINT_INPUT, HINT, HINT_COST
 
 def get_username():
     while True:
@@ -70,12 +70,17 @@ def show_secret_word(word, hidden_indices):
 
     return result
 
-def user_input(guessed_letters):
+def user_input(guessed_letters, used_hint=False):
     while True:
         new_letter = input("Select a letter [a-z]: ").strip().upper()
 
+        if new_letter == str(HINT_INPUT):
+            if used_hint:
+                print('You used your hint!')
+                continue
+            return HINT
+        
         if new_letter == str(QUIT_INPUT):
-            print("Oops.. you quit..")
             return QUIT
 
         if len(new_letter) == 0:
@@ -110,9 +115,9 @@ def show_player_profile(user_name, player_data, history_size):
                 f"Win rate: {win_rate(player_data['wins'], player_data['total_games'])}, "+
                 f"Total score: {player_data['total_score']}, ")
         print(f"Last {len(player_last_games)} plays:")
-        print(f"\t{'ID':<8}{'Target':<12}{'Attempts':<12}{'Level':<12}{'Result':<12}{'Score'}")
+        print(f"\t{'ID':<8}{'Target':<12}{'Attempts':<12}{'Hint':<12}{'Level':<12}{'Result':<12}{'Score'}")
         for i,val in enumerate(player_last_games):
-            print(f"\t{(i + 1):<8}"f"{val['secret_word']:<12}"f"{val['attempts']:<12}"f"{val['level']:<12}"f"{val['result']:<12}"f"{val['score']}")
+            print(f"\t{(i + 1):<8}"f"{val['secret_word']:<12}"f"{val['attempts']:<12}"f"{val['used_hint']:<12}"f"{val['level']:<12}"f"{val['result']:<12}"f"{val['score']}")
     else:
         print("\tNothing in here!!")
     wait_for_key()
@@ -132,15 +137,21 @@ def show_leaderboard(file_path):
 
     wait_for_key()
 
-def show_guess_board(manipulated_word, guessed_letters, limit, hidden_indices):
+def show_guess_board(secret_word, manipulated_word, guessed_letters, limit, hidden_indices, used_hint=False):
     if len(guessed_letters) > 0:
+        print()
         print("Your guesses:", ", ".join(map(str, guessed_letters)))
-    print(f"Current word: {manipulated_word}")
     print(f"Guess the next one; only {limit - len(guessed_letters)} opportunity left.")
     print(f"only {len(hidden_indices)} letters left.")
     
     print(f"Hidden positions remaining: {len(hidden_indices)}")
     print()
+    print(f"Current word: {manipulated_word}")
+    print(f'Category: {secret_word["category"]}')
+    if used_hint:
+        print(f"Hint: {secret_word['hint']}")
+    else:
+        print(f"Press 1 to show a hint. [-{HINT_COST} points]")
 
 
 def show_result(status, secret_word, guessed_letters):

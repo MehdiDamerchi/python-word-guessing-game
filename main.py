@@ -21,11 +21,11 @@ def game(user_name, difficulties, file_path, history_size, word_file_path):
                 continue
             else:
                 level = list(difficulties.keys())[d_option-1]
-                game_status, secret_word, guessed_letters, max_tries, wrong_guesses = guess(level, word_file_path)
+                game_status, secret_word, guessed_letters, max_tries, wrong_guesses, used_hint = guess(level, word_file_path)
                 
                 show_result(game_status, secret_word, guessed_letters)
-                score = calculate_score(level, guessed_letters, game_status, max_tries, wrong_guesses)
-                save_records(user_name, game_status, secret_word, guessed_letters, level, file_path, score)
+                score = calculate_score(level, game_status, max_tries, wrong_guesses, used_hint)
+                save_records(user_name, game_status, secret_word, guessed_letters, level, file_path, score, used_hint)
         
         elif choice == 2:
             show_leaderboard(file_path)

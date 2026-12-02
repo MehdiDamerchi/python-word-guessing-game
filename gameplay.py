@@ -1,4 +1,4 @@
-from config import DIFFICULTIES, QUIT, LIMITPLUS, WIN, LOSE, LOSE_SCORE, QUIT_SCORE
+from config import DIFFICULTIES, QUIT, LIMITPLUS, WIN, LOSE, LOSE_SCORE, QUIT_SCORE, HINT, HINT_COST
 from storage import load_words
 from ui import show_secret_word, user_input, show_guess_board
 from utils import clear_terminal
@@ -57,14 +57,19 @@ def guess(level, words_file_path):
     wrong_guesses = set()
     limit = hidden_count + LIMITPLUS
     clear_terminal()
-    show_guess_board(manipulated_word, guessed_letters, limit, hidden_indices)
+    used_hint = False
+    show_guess_board(secret_word, manipulated_word, guessed_letters, limit, hidden_indices)
     status = ''
     while True:
-        new_letter = user_input(guessed_letters)
+        new_letter = user_input(guessed_letters, used_hint)
         clear_terminal()
         if new_letter == QUIT:
             status = QUIT
             break
+        if new_letter == HINT:
+            used_hint = True
+            show_guess_board(secret_word, manipulated_word, guessed_letters, limit, hidden_indices, used_hint)
+            continue
         guessed_letters.add(new_letter)
         checked = check_the_guess(secret_word['word'], new_letter)
         if checked:
@@ -72,10 +77,13 @@ def guess(level, words_file_path):
                 if letter == new_letter:
                     if index in hidden_indices:
                         hidden_indices.remove(index)
+                    else:
+                        print(f'The letter "{new_letter}" does not appear in the hidden words.')
 
             manipulated_word = show_secret_word(secret_word['word'], hidden_indices)
         else:
             wrong_guesses.add(new_letter)
+            print(f'The letter "{new_letter}" does not appear in the hidden words.')
         if len(hidden_indices) == 0:
             status = WIN
             break
@@ -83,9 +91,9 @@ def guess(level, words_file_path):
             status = LOSE
             break
 
-        show_guess_board(manipulated_word, guessed_letters, limit, hidden_indices)
+        show_guess_board(secret_word, manipulated_word, guessed_letters, limit, hidden_indices, used_hint)
 
-    return status, secret_word['word'], guessed_letters, limit, wrong_guesses
+    return status, secret_word['word'], guessed_letters, limit, wrong_guesses, used_hint
 
 def check_the_guess(original_word, new_letter):
     if new_letter in original_word:
@@ -94,17 +102,24 @@ def check_the_guess(original_word, new_letter):
 
 
 
-def calculate_score(level, guessed_letters, game_status, max_tries, wrong_guesses):
+def calculate_score(level, game_status, max_tries, wrong_guesses, used_hint):
     game_level = DIFFICULTIES[level]
     if game_status == LOSE:
+        if used_hint:
+            return LOSE_SCORE - HINT_COST
         return LOSE_SCORE
     elif game_status == QUIT:
+        if used_hint:
+            return QUIT_SCORE - HINT_COST
         return QUIT_SCORE
     elif game_status == WIN:
         _, base_score = game_level 
 
         efficiency = 1 - (len(wrong_guesses) / max_tries)
+        score = round(base_score * efficiency)
+        if used_hint:
+            score -= HINT_COST
 
-        return round(base_score * efficiency)
+        return score
     
     return 0
